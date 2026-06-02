@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using BlogCMS.Interfaces;
 using BlogCMS.Models;
@@ -8,6 +9,7 @@ namespace BlogCMS.Controllers;
 [ApiController]
 public class PostsController(IRepository<Post> postRepository) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Post>>> GetAllPosts()
     {
@@ -15,6 +17,7 @@ public class PostsController(IRepository<Post> postRepository) : ControllerBase
         return Ok(posts);
     }
 
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<Post>> GetPostById(int id)
     {
@@ -27,6 +30,7 @@ public class PostsController(IRepository<Post> postRepository) : ControllerBase
         return Ok(post);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<Post>> CreatePost([FromBody] Post post)
     {
@@ -39,6 +43,7 @@ public class PostsController(IRepository<Post> postRepository) : ControllerBase
         return CreatedAtAction(nameof(GetPostById), new { id = newPostId }, post);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdatePost(int id, [FromBody] Post post)
     {
@@ -56,6 +61,7 @@ public class PostsController(IRepository<Post> postRepository) : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeletePost(int id)
     {

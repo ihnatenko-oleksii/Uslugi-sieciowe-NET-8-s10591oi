@@ -5,8 +5,24 @@ Accept: application/json
 
 ###
 
+POST {{BlogCMS_HostAddress}}/api/login
+Content-Type: application/json
+
+{
+  "username": "Grzegorz",
+  "password": "TajneHaslo_1234"
+}
+
+###
+
+GET {{BlogCMS_HostAddress}}/api/user/admins
+Authorization: Bearer {{jwt_token}}
+
+###
+
 POST {{BlogCMS_HostAddress}}/api/posts
 Content-Type: application/json
+Authorization: Bearer {{jwt_token}}
 
 {
   "title": "Pierwszy wpis",
