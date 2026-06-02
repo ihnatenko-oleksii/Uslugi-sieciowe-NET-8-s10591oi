@@ -3,21 +3,22 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using BlogCMS.Constants;
+using BlogCMS.Data;
 using BlogCMS.Models;
 
 namespace BlogCMS.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class LoginController(IConfiguration config) : ControllerBase
+public class LoginController(IConfiguration config, BlogDbContext dbContext) : ControllerBase
 {
     [AllowAnonymous]
     [HttpPost]
-    public ActionResult<string> Login([FromBody] LoginModel userLogin)
+    public async Task<ActionResult<string>> Login([FromBody] LoginModel userLogin)
     {
-        var user = Authenticate(userLogin);
+        var user = await AuthenticateAsync(userLogin);
         if (user is null)
         {
             return NotFound("user not found");
@@ -27,7 +28,7 @@ public class LoginController(IConfiguration config) : ControllerBase
         return Ok(token);
     }
 
-    private string GenerateToken(LoginModel user)
+    private string GenerateToken(AppUser user)
     {
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!));
         var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
@@ -47,10 +48,10 @@ public class LoginController(IConfiguration config) : ControllerBase
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
-    private static LoginModel? Authenticate(LoginModel userLogin)
+    private async Task<AppUser?> AuthenticateAsync(LoginModel userLogin)
     {
-        return UserConstants.Users.FirstOrDefault(user =>
-            user.Username.Equals(userLogin.Username, StringComparison.OrdinalIgnoreCase) &&
+        return await dbContext.Users.FirstOrDefaultAsync(user =>
+            user.Username.ToLower() == userLogin.Username.ToLower() &&
             user.Password == userLogin.Password);
     }
 }

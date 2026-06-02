@@ -20,6 +20,17 @@ Authorization: Bearer {{jwt_token}}
 
 ###
 
+POST {{BlogCMS_HostAddress}}/api/register
+Content-Type: application/json
+Authorization: Bearer {{jwt_token}}
+
+{
+  "username": "NowyAdmin",
+  "password": "SuperHaslo_1234"
+}
+
+###
+
 POST {{BlogCMS_HostAddress}}/api/posts
 Content-Type: application/json
 Authorization: Bearer {{jwt_token}}
