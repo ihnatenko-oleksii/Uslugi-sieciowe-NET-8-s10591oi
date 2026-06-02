@@ -736,3 +736,49 @@ form input::placeholder {
     gap: 16px;
   }
 }
+
+.signalr-section {
+  background: #f3f3f3;
+  padding: 80px 16px;
+}
+
+.signalr-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+}
+
+.signalr-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.signalr-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 0;
+}
+
+.signalr-messages li {
+  background: #f8f9fa;
+  border-radius: 14px;
+  padding: 12px 16px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+@media screen and (max-width: 800px) {
+  .signalr-card {
+    padding: 24px 16px;
+  }
+
+  .signalr-title {
+    font-size: 26px;
+  }
+}
