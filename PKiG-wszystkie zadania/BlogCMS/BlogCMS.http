@@ -1,0 +1,16 @@
+@BlogCMS_HostAddress = http://localhost:5119
+
+GET {{BlogCMS_HostAddress}}/api/posts
+Accept: application/json
+
+###
+
+POST {{BlogCMS_HostAddress}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "Pierwszy wpis",
+  "content": "Treść przykładowego wpisu blogowego.",
+  "imageUrl": "https://example.com/post.jpg",
+  "published": "2026-06-02T10:00:00Z"
+}
