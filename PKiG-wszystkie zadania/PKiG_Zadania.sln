@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TravelQuotesApi-Oleksii", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlogCMS", "BlogCMS\BlogCMS.csproj", "{78715996-0AE7-48A4-A6FD-77D4E2915F10}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherWorkerService", "WeatherWorkerService\WeatherWorkerService.csproj", "{43D42BFC-239E-4CAC-89AD-D92CE344C969}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -52,6 +54,18 @@ Global
 		{78715996-0AE7-48A4-A6FD-77D4E2915F10}.Release|x64.Build.0 = Release|Any CPU
 		{78715996-0AE7-48A4-A6FD-77D4E2915F10}.Release|x86.ActiveCfg = Release|Any CPU
 		{78715996-0AE7-48A4-A6FD-77D4E2915F10}.Release|x86.Build.0 = Release|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Debug|x64.Build.0 = Debug|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Debug|x86.Build.0 = Debug|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Release|x64.ActiveCfg = Release|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Release|x64.Build.0 = Release|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Release|x86.ActiveCfg = Release|Any CPU
+		{43D42BFC-239E-4CAC-89AD-D92CE344C969}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

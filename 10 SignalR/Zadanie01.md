@@ -25,7 +25,7 @@
     <div class="row p-1">
         <div class="col-6 text-end">
             <input type="button" id="sendButton" value="Send Message" />
-        </div>
+        </div>[Zadanie01.md](../11%20ServiceWorker/Zadanie01.md)
     </div>
     <div class="row p-1">
         <div class="col-6">
